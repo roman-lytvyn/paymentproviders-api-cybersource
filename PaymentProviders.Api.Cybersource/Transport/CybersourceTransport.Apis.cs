@@ -1,0 +1,100 @@
+using System;
+using System.Net.Http;
+using PaymentProviders.Api.Cybersource.Services.Api;
+using Refit;
+
+namespace PaymentProviders.Api.Cybersource.Transport;
+
+internal sealed partial class CybersourceTransport
+{
+    internal ICybersourcePaymentsApi PaymentsApi { get; private set; } = null!;
+    internal ICybersourceReversalsApi ReversalsApi { get; private set; } = null!;
+    internal ICybersourceCapturesApi CapturesApi { get; private set; } = null!;
+    internal ICybersourceRefundsApi RefundsApi { get; private set; } = null!;
+    internal ICybersourceCreditsApi CreditsApi { get; private set; } = null!;
+    internal ICybersourceVoidsApi VoidsApi { get; private set; } = null!;
+    internal ICybersourceBillingAgreementsApi BillingAgreementsApi { get; private set; } = null!;
+    internal ICybersourceOrdersApi OrdersApi { get; private set; } = null!;
+    internal ICybersourcePaymentTokensApi PaymentTokensApi { get; private set; } = null!;
+    internal ICybersourceTokensApi TokensApi { get; private set; } = null!;
+    internal ICybersourceNetworkTokensApi NetworkTokensApi { get; private set; } = null!;
+    internal ICybersourceInstrumentIdentifiersApi InstrumentIdentifiersApi { get; private set; } = null!;
+    internal ICybersourcePaymentInstrumentsApi PaymentInstrumentsApi { get; private set; } = null!;
+    internal ICybersourceCustomersApi CustomersApi { get; private set; } = null!;
+    internal ICybersourceCustomerShippingAddressesApi CustomerShippingAddressesApi { get; private set; } = null!;
+    internal ICybersourceCustomerPaymentInstrumentsApi CustomerPaymentInstrumentsApi { get; private set; } = null!;
+    internal ICybersourceDecisionManagerApi DecisionManagerApi { get; private set; } = null!;
+    internal ICybersourcePayerAuthenticationApi PayerAuthenticationApi { get; private set; } = null!;
+    internal ICybersourceVerificationsApi VerificationsApi { get; private set; } = null!;
+    internal ICybersourcePayoutsApi PayoutsApi { get; private set; } = null!;
+    internal ICybersourcePushFundsApi PushFundsApi { get; private set; } = null!;
+    internal ICybersourcePullFundsApi PullFundsApi { get; private set; } = null!;
+    internal ICybersourceForeignExchangeRatesApi ForeignExchangeRatesApi { get; private set; } = null!;
+    internal ICybersourceTransactionQueriesApi TransactionQueriesApi { get; private set; } = null!;
+    internal ICybersourcePlansApi PlansApi { get; private set; } = null!;
+    internal ICybersourceSubscriptionsApi SubscriptionsApi { get; private set; } = null!;
+    internal ICybersourceSubscriptionFollowOnsApi SubscriptionFollowOnsApi { get; private set; } = null!;
+    internal ICybersourceBinLookupApi BinLookupApi { get; private set; } = null!;
+    internal ICybersourceTransactionDetailsApi TransactionDetailsApi { get; private set; } = null!;
+    internal ICybersourceTransactionSearchApi TransactionSearchApi { get; private set; } = null!;
+    internal ICybersourceReportDownloadsApi ReportDownloadsApi { get; private set; } = null!;
+    internal ICybersourceReportsApi ReportsApi { get; private set; } = null!;
+    internal ICybersourceReportDefinitionsApi ReportDefinitionsApi { get; private set; } = null!;
+    internal ICybersourceReportSubscriptionsApi ReportSubscriptionsApi { get; private set; } = null!;
+    internal ICybersourceInvoicesApi InvoicesApi { get; private set; } = null!;
+    internal ICybersourceInvoiceSettingsApi InvoiceSettingsApi { get; private set; } = null!;
+    internal ICybersourceMerchantDefinedFieldsApi MerchantDefinedFieldsApi { get; private set; } = null!;
+    internal ICybersourcePaymentLinksApi PaymentLinksApi { get; private set; } = null!;
+    internal ICybersourceTaxesApi TaxesApi { get; private set; } = null!;
+    internal ICybersourceWebhookSetupApi WebhookSetupApi { get; private set; } = null!;
+    internal ICybersourceWebhooksApi WebhooksApi { get; private set; } = null!;
+    internal ICybersourceBankAccountValidationApi BankAccountValidationApi { get; private set; } = null!;
+    internal ICybersourceOffersApi OffersApi { get; private set; } = null!;
+
+    private void CreateApis(Func<string, HttpClient> client, RefitSettings refitSettings)
+    {
+        PaymentsApi = RestService.For<ICybersourcePaymentsApi>(client("default"), refitSettings);
+        ReversalsApi = RestService.For<ICybersourceReversalsApi>(client("default"), refitSettings);
+        CapturesApi = RestService.For<ICybersourceCapturesApi>(client("default"), refitSettings);
+        RefundsApi = RestService.For<ICybersourceRefundsApi>(client("default"), refitSettings);
+        CreditsApi = RestService.For<ICybersourceCreditsApi>(client("default"), refitSettings);
+        VoidsApi = RestService.For<ICybersourceVoidsApi>(client("default"), refitSettings);
+        BillingAgreementsApi = RestService.For<ICybersourceBillingAgreementsApi>(client("default"), refitSettings);
+        OrdersApi = RestService.For<ICybersourceOrdersApi>(client("default"), refitSettings);
+        PaymentTokensApi = RestService.For<ICybersourcePaymentTokensApi>(client("default"), refitSettings);
+        TokensApi = RestService.For<ICybersourceTokensApi>(client("default"), refitSettings);
+        NetworkTokensApi = RestService.For<ICybersourceNetworkTokensApi>(client("default"), refitSettings);
+        InstrumentIdentifiersApi = RestService.For<ICybersourceInstrumentIdentifiersApi>(client("default"), refitSettings);
+        PaymentInstrumentsApi = RestService.For<ICybersourcePaymentInstrumentsApi>(client("default"), refitSettings);
+        CustomersApi = RestService.For<ICybersourceCustomersApi>(client("default"), refitSettings);
+        CustomerShippingAddressesApi = RestService.For<ICybersourceCustomerShippingAddressesApi>(client("default"), refitSettings);
+        CustomerPaymentInstrumentsApi = RestService.For<ICybersourceCustomerPaymentInstrumentsApi>(client("default"), refitSettings);
+        DecisionManagerApi = RestService.For<ICybersourceDecisionManagerApi>(client("default"), refitSettings);
+        PayerAuthenticationApi = RestService.For<ICybersourcePayerAuthenticationApi>(client("default"), refitSettings);
+        VerificationsApi = RestService.For<ICybersourceVerificationsApi>(client("default"), refitSettings);
+        PayoutsApi = RestService.For<ICybersourcePayoutsApi>(client("default"), refitSettings);
+        PushFundsApi = RestService.For<ICybersourcePushFundsApi>(client("default"), refitSettings);
+        PullFundsApi = RestService.For<ICybersourcePullFundsApi>(client("default"), refitSettings);
+        ForeignExchangeRatesApi = RestService.For<ICybersourceForeignExchangeRatesApi>(client("default"), refitSettings);
+        TransactionQueriesApi = RestService.For<ICybersourceTransactionQueriesApi>(client("default"), refitSettings);
+        PlansApi = RestService.For<ICybersourcePlansApi>(client("default"), refitSettings);
+        SubscriptionsApi = RestService.For<ICybersourceSubscriptionsApi>(client("default"), refitSettings);
+        SubscriptionFollowOnsApi = RestService.For<ICybersourceSubscriptionFollowOnsApi>(client("default"), refitSettings);
+        BinLookupApi = RestService.For<ICybersourceBinLookupApi>(client("default"), refitSettings);
+        TransactionDetailsApi = RestService.For<ICybersourceTransactionDetailsApi>(client("default"), refitSettings);
+        TransactionSearchApi = RestService.For<ICybersourceTransactionSearchApi>(client("default"), refitSettings);
+        ReportDownloadsApi = RestService.For<ICybersourceReportDownloadsApi>(client("default"), refitSettings);
+        ReportsApi = RestService.For<ICybersourceReportsApi>(client("default"), refitSettings);
+        ReportDefinitionsApi = RestService.For<ICybersourceReportDefinitionsApi>(client("default"), refitSettings);
+        ReportSubscriptionsApi = RestService.For<ICybersourceReportSubscriptionsApi>(client("default"), refitSettings);
+        InvoicesApi = RestService.For<ICybersourceInvoicesApi>(client("default"), refitSettings);
+        InvoiceSettingsApi = RestService.For<ICybersourceInvoiceSettingsApi>(client("default"), refitSettings);
+        MerchantDefinedFieldsApi = RestService.For<ICybersourceMerchantDefinedFieldsApi>(client("default"), refitSettings);
+        PaymentLinksApi = RestService.For<ICybersourcePaymentLinksApi>(client("default"), refitSettings);
+        TaxesApi = RestService.For<ICybersourceTaxesApi>(client("default"), refitSettings);
+        WebhookSetupApi = RestService.For<ICybersourceWebhookSetupApi>(client("default"), refitSettings);
+        WebhooksApi = RestService.For<ICybersourceWebhooksApi>(client("default"), refitSettings);
+        BankAccountValidationApi = RestService.For<ICybersourceBankAccountValidationApi>(client("default"), refitSettings);
+        OffersApi = RestService.For<ICybersourceOffersApi>(client("default"), refitSettings);
+    }
+}
