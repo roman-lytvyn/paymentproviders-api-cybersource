@@ -161,11 +161,12 @@ public class TokenStoreTests : TestsBase
 	}
 
 	[Test]
-	public async Task Reports_AreSearched_NoneFound()
-	{
-		var now = DateTime.UtcNow;
-		Refused(await Api.Reports.SearchReportsAsync(now.AddDays(-1).ToString("yyyy-MM-ddTHH:mm:ssZ"), now.ToString("yyyy-MM-ddTHH:mm:ssZ"), "executedTime"));
-	}
+	public async Task PaymentToken_IsRetrieved() =>
+		Ok(await Api.PaymentTokens.RetrieveOrDeletePaymentTokenAsync(new RetrieveOrDeletePaymentTokenRequest
+		{
+			ProcessingInformation = new() { ActionList = ["RETRIEVE"] },
+			PaymentInformation = new() { TokenizedPaymentMethod = new() { Id = await NewInstrumentIdentifier() } }
+		}));
 
 	[Test]
 	public async Task ReportDefinition_IsRead() =>
