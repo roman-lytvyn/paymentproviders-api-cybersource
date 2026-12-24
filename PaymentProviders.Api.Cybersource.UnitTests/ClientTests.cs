@@ -40,6 +40,17 @@ public class ClientTests
 	}
 
 	[Test]
+	public async Task Post_without_body_sends_an_empty_json_object()
+	{
+		var stub = new StubHandler();
+
+		await stub.Client().Subscriptions.SuspendSubscriptionAsync("123");
+
+		Assert.That(stub.Bodies.Single(), Is.EqualTo("{}"));
+		Assert.That(stub.Requests.Single().Headers.Contains("Digest"), Is.True);
+	}
+
+	[Test]
 	public async Task Read_request_has_no_digest_and_signs_the_query_path()
 	{
 		var stub = new StubHandler();

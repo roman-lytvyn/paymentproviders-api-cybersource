@@ -25,6 +25,8 @@ internal sealed class CybersourceSignatureHandler : DelegatingHandler
 
 		if (hasBody)
 		{
+			// Cybersource refuses a POST, PUT or PATCH that carries no body, so an empty JSON object stands in for it.
+			request.Content ??= new StringContent("{}", Encoding.UTF8, "application/json");
 			var bytes = request.Content == null ? Array.Empty<byte>() : await request.Content.ReadAsByteArrayAsync().ConfigureAwait(false);
 			using var sha = SHA256.Create();
 			var digest = "SHA-256=" + Convert.ToBase64String(sha.ComputeHash(bytes));
