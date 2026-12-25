@@ -168,6 +168,12 @@ app.MapPost("/cybersource/events", async (HttpRequest request) =>
 });
 ```
 
+Webhook delivery could not be tested live: in the Barclaycard-hosted sandbox account the webhook subscription is active and
+the test notification call succeeds, but no notification ever reaches the subscribed address. The account also offers no
+shared-key option for delivery security, so the signature check follows the documented `v-c-signature` scheme and has not
+been verified against a real delivery. The structure of the notification body was taken from the response of the test
+notification call.
+
 ## Cancellation and client settings
 
 Every call takes an optional `CancellationToken`. The request timeout is a setting, and the third constructor argument
