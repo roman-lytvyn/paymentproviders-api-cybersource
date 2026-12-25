@@ -45,13 +45,25 @@ public class WebhookTests
 		Assert.That(notification.RetryNumber, Is.EqualTo("0"));
 		Assert.That(notification.ProductId, Is.EqualTo("payments"));
 		Assert.That(notification.EventType, Is.EqualTo("payments.payments.accept"));
-		Assert.That(notification.Payload, Does.Contain("AUTHORIZED"));
-		Assert.That(notification.ReadPayload<PaymentPayload>()!.Status, Is.EqualTo("AUTHORIZED"));
+		Assert.That(notification.Payment!.Status, Is.EqualTo("AUTHORIZED"));
+		Assert.That(notification.Other, Is.Null);
 	}
 
-	private class PaymentPayload
+	[Test]
+	public void Reads_the_test_notification()
 	{
-		[Newtonsoft.Json.JsonProperty("status")]
-		public string? Status { get; set; }
+		var notification = CybersourceWebhookVerifier.Parse("{\"eventType\":\"tms.networktoken.provisioned\",\"payloads\":{\"testPayload\":{\"message\":\"Yay\"}}}");
+
+		Assert.That(notification.Test!.Message, Is.EqualTo("Yay"));
+		Assert.That(notification.Payment, Is.Null);
+	}
+
+	[Test]
+	public void Keeps_payloads_of_other_events_as_text()
+	{
+		var notification = CybersourceWebhookVerifier.Parse("{\"eventType\":\"rbs.subscriptions.charge.created\",\"payloads\":{\"id\":\"s-1\"}}");
+
+		Assert.That(notification.Other, Is.EqualTo("{\"id\":\"s-1\"}"));
+		Assert.That(notification.Payment, Is.Null);
 	}
 }

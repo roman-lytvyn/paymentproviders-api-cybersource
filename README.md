@@ -162,7 +162,7 @@ app.MapPost("/cybersource/events", async (HttpRequest request) =>
         return Results.BadRequest();
 
     var notification = CybersourceWebhookVerifier.Parse(body);
-    // notification.EventType, notification.ReadPayload<YourModel>()
+    // notification.EventType, then notification.Payment, notification.Test or notification.Other
 
     return Results.Ok();
 });

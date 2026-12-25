@@ -1,9 +1,12 @@
 using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
+using PaymentProviders.Api.Cybersource.Models;
 
 namespace PaymentProviders.Api.Cybersource.Webhooks;
 
-/// <summary>The body of a webhook notification.</summary>
+/// <summary>
+/// The body of a webhook notification: the event that happened and its <c>payloads</c>, read as the model that matches the
+/// event type.
+/// </summary>
 [JsonConverter(typeof(CybersourceWebhookEventConverter))]
 public class CybersourceWebhookEvent
 {
@@ -22,48 +25,21 @@ public class CybersourceWebhookEvent
 	/// <summary>How many times the delivery was retried; <c>0</c> for the first attempt.</summary>
 	public string? RetryNumber { get; set; }
 
-	/// <summary>Product the event belongs to, such as <c>payments</c>.</summary>
+	/// <summary>Product the event belongs to, such as <c>tokenManagement</c>.</summary>
 	public string? ProductId { get; set; }
 
-	/// <summary>Type of the event, such as <c>payments.payments.accept</c>.</summary>
+	/// <summary>Type of the event, such as <c>tms.networktoken.provisioned</c>.</summary>
 	public string? EventType { get; set; }
 
 	/// <summary>When the event happened.</summary>
 	public string? EventDate { get; set; }
 
-	/// <summary>The <c>payloads</c> of the event as JSON text; its shape depends on <see cref="EventType"/>.</summary>
-	public string? Payload { get; set; }
+	/// <summary>Set for the test notification of <c>WebhookSetup</c>.</summary>
+	public TestPayload? Test { get; internal set; }
 
-	/// <summary>Reads the payload as the given model.</summary>
-	public T? ReadPayload<T>() where T : class =>
-		Payload == null ? null : JsonConvert.DeserializeObject<T>(Payload);
-}
+	/// <summary>Set for <c>payments.*</c> and <c>uc.orders.*</c> events.</summary>
+	public CreatePaymentResponse? Payment { get; internal set; }
 
-internal sealed class CybersourceWebhookEventConverter : JsonConverter<CybersourceWebhookEvent>
-{
-	public override bool CanWrite => false;
-
-	public override CybersourceWebhookEvent? ReadJson(JsonReader reader, Type objectType, CybersourceWebhookEvent? existingValue, bool hasExistingValue, JsonSerializer serializer)
-	{
-		if (reader.TokenType == JsonToken.Null)
-			return null;
-
-		var body = JObject.Load(reader);
-		var payload = body["payloads"];
-		return new CybersourceWebhookEvent
-		{
-			WebhookId = body.Value<string>("webhookId"),
-			OrganizationId = body.Value<string>("organizationId"),
-			TransactionTraceId = body.Value<string>("transactionTraceId"),
-			RequestType = body.Value<string>("requestType"),
-			RetryNumber = body.Value<string>("retryNumber"),
-			ProductId = body.Value<string>("productId"),
-			EventType = body.Value<string>("eventType"),
-			EventDate = body.Value<string>("eventDate"),
-			Payload = payload == null || payload.Type == JTokenType.Null ? null : payload.ToString(Formatting.None)
-		};
-	}
-
-	public override void WriteJson(JsonWriter writer, CybersourceWebhookEvent? value, JsonSerializer serializer) =>
-		throw new NotSupportedException();
+	/// <summary>Set when the event is of another type, or its payloads do not fit the typed model: the payloads as JSON text.</summary>
+	public string? Other { get; internal set; }
 }
