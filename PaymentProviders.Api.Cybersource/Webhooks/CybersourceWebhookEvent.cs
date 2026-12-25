@@ -10,8 +10,17 @@ public class CybersourceWebhookEvent
 	/// <summary>Identifier of the webhook subscription that delivered the notification.</summary>
 	public string? WebhookId { get; set; }
 
-	/// <summary>Identifier of the notification, unique per delivery.</summary>
-	public string? NotificationId { get; set; }
+	/// <summary>Identifier of the merchant organization the event belongs to.</summary>
+	public string? OrganizationId { get; set; }
+
+	/// <summary>Identifier that traces the notification, unique per event.</summary>
+	public string? TransactionTraceId { get; set; }
+
+	/// <summary>Whether the delivery is a new event (<c>NEW</c>) or a retry.</summary>
+	public string? RequestType { get; set; }
+
+	/// <summary>How many times the delivery was retried; <c>0</c> for the first attempt.</summary>
+	public string? RetryNumber { get; set; }
 
 	/// <summary>Product the event belongs to, such as <c>payments</c>.</summary>
 	public string? ProductId { get; set; }
@@ -22,7 +31,7 @@ public class CybersourceWebhookEvent
 	/// <summary>When the event happened.</summary>
 	public string? EventDate { get; set; }
 
-	/// <summary>The content of the event as JSON text; its shape depends on <see cref="EventType"/>.</summary>
+	/// <summary>The <c>payloads</c> of the event as JSON text; its shape depends on <see cref="EventType"/>.</summary>
 	public string? Payload { get; set; }
 
 	/// <summary>Reads the payload as the given model.</summary>
@@ -40,11 +49,14 @@ internal sealed class CybersourceWebhookEventConverter : JsonConverter<Cybersour
 			return null;
 
 		var body = JObject.Load(reader);
-		var payload = body["payload"];
+		var payload = body["payloads"];
 		return new CybersourceWebhookEvent
 		{
 			WebhookId = body.Value<string>("webhookId"),
-			NotificationId = body.Value<string>("notificationId") ?? body.Value<string>("uniqueTransactionID"),
+			OrganizationId = body.Value<string>("organizationId"),
+			TransactionTraceId = body.Value<string>("transactionTraceId"),
+			RequestType = body.Value<string>("requestType"),
+			RetryNumber = body.Value<string>("retryNumber"),
 			ProductId = body.Value<string>("productId"),
 			EventType = body.Value<string>("eventType"),
 			EventDate = body.Value<string>("eventDate"),

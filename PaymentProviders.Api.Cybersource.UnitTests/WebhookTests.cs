@@ -6,7 +6,7 @@ namespace PaymentProviders.Api.Cybersource.UnitTests;
 
 public class WebhookTests
 {
-	private const string Body = "{\"webhookId\":\"wh-1\",\"productId\":\"payments\",\"eventType\":\"payments.payments.accept\",\"eventDate\":\"2026-01-02T03:04:05Z\",\"payload\":{\"id\":\"pay-1\",\"status\":\"AUTHORIZED\"}}";
+	private const string Body = "{\"webhookId\":\"wh-1\",\"productId\":\"payments\",\"eventType\":\"payments.payments.accept\",\"eventDate\":\"2026-01-02T03:04:05Z\",\"payloads\":{\"id\":\"pay-1\",\"status\":\"AUTHORIZED\"},\"organizationId\":\"org-1\",\"transactionTraceId\":\"trace-1\",\"requestType\":\"NEW\",\"retryNumber\":\"0\"}";
 	private static readonly string Key = Convert.ToBase64String(Encoding.UTF8.GetBytes("0123456789abcdef0123456789abcdef"));
 
 	private static string Header(string body, string algorithm = "HmacSHA256")
@@ -40,6 +40,9 @@ public class WebhookTests
 		var notification = CybersourceWebhookVerifier.Parse(Body);
 
 		Assert.That(notification.WebhookId, Is.EqualTo("wh-1"));
+		Assert.That(notification.OrganizationId, Is.EqualTo("org-1"));
+		Assert.That(notification.TransactionTraceId, Is.EqualTo("trace-1"));
+		Assert.That(notification.RetryNumber, Is.EqualTo("0"));
 		Assert.That(notification.ProductId, Is.EqualTo("payments"));
 		Assert.That(notification.EventType, Is.EqualTo("payments.payments.accept"));
 		Assert.That(notification.Payload, Does.Contain("AUTHORIZED"));
