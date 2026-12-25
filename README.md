@@ -146,6 +146,28 @@ if (!response.IsSuccess)
 `cybersource.WebhookSetup` lists the products and events a merchant can subscribe to, and `cybersource.Webhooks` reads,
 changes and tests subscriptions. An account can hold one subscription, which Cybersource reviews before it delivers.
 
+Save a shared key for the subscription (`cybersource.WebhookSetup.SaveSymEgressKeyAsync`), keep it, and check the
+`v-c-signature` header against the **raw** request body before trusting a notification:
+
+```csharp
+using PaymentProviders.Api.Cybersource.Webhooks;
+
+var verifier = new CybersourceWebhookVerifier(sharedKey);
+
+app.MapPost("/cybersource/events", async (HttpRequest request) =>
+{
+    var body = await new StreamReader(request.Body).ReadToEndAsync();
+
+    if (!verifier.Verify(request.Headers["v-c-signature"], body))
+        return Results.BadRequest();
+
+    var notification = CybersourceWebhookVerifier.Parse(body);
+    // notification.EventType, notification.ReadPayload<YourModel>()
+
+    return Results.Ok();
+});
+```
+
 ## Cancellation and client settings
 
 Every call takes an optional `CancellationToken`. The request timeout is a setting, and the third constructor argument
